@@ -2,7 +2,7 @@
 
 Using the following as a guide, we will walk you through the setup of BullFrog. To make it smoother, we record terminal sessions and share them on the web.
 
-<a href="https://asciinema.org/a/391400?speed=4" target="_blank"><img src="https://asciinema.org/a/391400.svg" width="90%" /></a>
+> TODO
 
 ### I. Docker Image
 
@@ -16,20 +16,17 @@ After you installed Docker, you can issue a command to pull our docker image and
 
 ```shell
 # Pulls Docker image and run it on your local machine.
-$ docker run --rm -it -d  --name bullfrog gangliao/bullfrog:latest bash
+$ docker run --rm -it -d  --name bullfrog gangliao/bullfrog:join_migration bash
 
 # Output:
 #
-# Unable to find image 'gangliao/bullfrog:latest' locally    
+# Unable to find image 'gangliao/bullfrog:join_migration' locally    
 # latest: Pulling from gangliao/bullfrog
-# 4007a89234b4: Pull complete
-# 5dfa26c6b9c9: Pull complete
-# 0ba7bf18aa40: Pull complete
-# 4c6ec688ebe3: Pull complete
-# 0c9429678a32: Pull complete
-# bb929fc8a5f3: Pull complete
-# Digest: sha256:2a19ce8ab950649cd77e8ad5a770d1e436faa788e89f7af817feb11dc1aab969
-# Status: Downloaded newer image for gangliao/bullfrog:latest  
+# ......: Pull complete
+# ......: Pull complete
+# ......: Pull complete
+# Digest: sha256:......
+# Status: Downloaded newer image for gangliao/bullfrog:join_migration  
 
 # Enters the container.
 $ docker exec -u postgres -it bullfrog bash
@@ -125,7 +122,7 @@ $ docker exec -u postgres -it bullfrog bash
     # server started
 
     # run benchmark
-    $ ./oltpbenchmark -b tpcc -c config/pgtpcc_lazy_proj.xml  --execute=true -s 1 -o lazy_proj --port=5433 --bgthread=proj
+    $ ./oltpbenchmark -b tpcc -c config/pgtpcc_lazy_join.xml  --execute=true -s 1 -o lazy_join --port=5433 --bgthread=join
     
     # Output:
     # ...
@@ -135,12 +132,12 @@ $ docker exec -u postgres -it bullfrog bash
     # 05:37:20,059 (DBWorkload.java:886) INFO  - ======================================================================
     # 05:37:20,059 (DBWorkload.java:887) INFO  - Rate limited reqs/s: Results(nanoSeconds=60000173489, measuredRequests=25774) = 429.56542458540093 requests/sec
     # 05:37:20,071 (DBWorkload.java:708) INFO  - Upload Results URL: com.oltpbenchmark.util.ResultUploader@4690b489
-    # 05:37:20,073 (DBWorkload.java:741) INFO  - Output Raw data into file: results/lazy_proj.2.csv
-    # 05:37:20,597 (DBWorkload.java:760) INFO  - Output summary data into file: results/lazy_proj.2.summary
-    # 05:37:20,625 (DBWorkload.java:767) INFO  - Output DBMS parameters into file: results/lazy_proj.2.params
-    # 05:37:20,647 (DBWorkload.java:774) INFO  - Output DBMS metrics into file: results/lazy_proj.2.metrics
-    # 05:37:20,720 (DBWorkload.java:781) INFO  - Output experiment config into file: results/lazy_proj.2.expconfig
-    # 05:37:20,806 (DBWorkload.java:798) INFO  - Output throughput samples into file: results/lazy_proj.2.res
+    # 05:37:20,073 (DBWorkload.java:741) INFO  - Output Raw data into file: results/lazy_join.csv
+    # 05:37:20,597 (DBWorkload.java:760) INFO  - Output summary data into file: results/lazy_join.summary
+    # 05:37:20,625 (DBWorkload.java:767) INFO  - Output DBMS parameters into file: results/lazy_join.params
+    # 05:37:20,647 (DBWorkload.java:774) INFO  - Output DBMS metrics into file: results/lazy_join.metrics
+    # 05:37:20,720 (DBWorkload.java:781) INFO  - Output experiment config into file: results/lazy_join.expconfig
+    # 05:37:20,806 (DBWorkload.java:798) INFO  - Output throughput samples into file: results/lazy_join.res
     # 05:37:20,806 (DBWorkload.java:801) INFO  - Grouped into Buckets of 1 seconds
     ```
 
