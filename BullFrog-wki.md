@@ -1,5 +1,3 @@
-Welcome to the BullFrog wiki!
-
 ## BullFrog: Online Schema Evolution via Lazy Evaluation
 
 > This repository contains an experimental prototype of the system, which is not suitable for use in production.
