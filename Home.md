@@ -15,3 +15,7 @@ For more details, please see the upcoming blog posts or the BullFrog paper from 
 We extended Oltp-bench framework to measure online schema migration. You can find the experimental code in [BullFrog-Oltpbench](https://github.com/DSLAM-UMD/BullFrog-Oltpbench). If you have any questions about online schema migration on TPC-C Benchmark, feel free to contact me.
 
 ## Quick Start
+
+- [Table Split Migration](https://github.com/DSLAM-UMD/BullFrog/wiki/1.-Table-Split-Migration)
+- [Aggregate Migration](https://github.com/DSLAM-UMD/BullFrog/wiki/2.-Aggregate-Migration)
+- [Join Migration](https://github.com/DSLAM-UMD/BullFrog/wiki/3.-Join-Migration)
