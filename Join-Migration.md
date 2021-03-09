@@ -33,7 +33,7 @@ $ docker exec -u postgres -it bullfrog bash
 
 # Output:
 #
-# postgres@39f01f1e6b93:/$
+# postgres@968c58c4b04d:/$
 ```
 
 ### II. BullFrog Experiments
@@ -99,6 +99,15 @@ $ docker exec -u postgres -it bullfrog bash
     # CREATE TABLE
     # CREATE INDEX
     # CREATE INDEX
+    # DROP TABLE
+    # CREATE TABLE
+    # CREATE INDEX
+    # CREATE INDEX
+    # CREATE INDEX
+    # CREATE INDEX
+    # CREATE INDEX
+    # CREATE INDEX
+    # CREATE VIEW
 
     # Clean shared memory via restarting database
     $ pg_ctl -D $PGDATA restart 
